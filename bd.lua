@@ -105,7 +105,7 @@ html:SetHTML(string.format([[
 </html>
 ]], VIDEO_URL))
 
-sound.PlayURL(AUDIO_URL, "noplay noblock", function(channel)
+sound.PlayURL(AUDIO_URL, "", function(channel)
     if IsValid(channel) then
         channel:SetVolume(2)
         channel:EnableLooping(true)
