@@ -109,7 +109,7 @@ html:SetHTML(string.format([[
 ]], VIDEO_URL))
 
 -- Загружаем и зацикливаем звук, затем запускаем fadeIn
-sound.PlayURL(AUDIO_URL, "noplay", function(channel)
+sound.PlayURL(AUDIO_URL, "noplay noblock", function(channel, errId, errName)
     if IsValid(channel) then
         channel:SetVolume(2)
         channel:EnableLooping(true)
