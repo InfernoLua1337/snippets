@@ -37,7 +37,6 @@ local function fadeOut()
 end
 
 local function main()
-    -- Ждём окончания видео (вызов gmod.onVideoEnded из JS)
 end
 
 local function fadeIn()
@@ -61,7 +60,6 @@ local function fadeIn()
     end
 end
 
--- Создаём CEF-панель на весь экран
 html = vgui.Create("DHTML")
 html:SetSize(ScrW(), ScrH())
 html:SetPos(0, 0)
@@ -69,7 +67,6 @@ html:SetVisible(false)
 html:SetMouseInputEnabled(false)
 html:SetKeyboardInputEnabled(false)
 
--- Вызывается из JS, когда видео закончится
 html:AddFunction("gmod", "onVideoEnded", function()
     if IsValid(snd) then
         snd:Stop()
@@ -108,8 +105,7 @@ html:SetHTML(string.format([[
 </html>
 ]], VIDEO_URL))
 
--- Загружаем и зацикливаем звук, затем запускаем fadeIn
-sound.PlayURL(AUDIO_URL, "noplay noblock", function(channel, errId, errName)
+sound.PlayURL(AUDIO_URL, "noplay noblock", function(channel)
     if IsValid(channel) then
         channel:SetVolume(2)
         channel:EnableLooping(true)
