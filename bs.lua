@@ -59,7 +59,7 @@ http.Fetch("https://raw.githubusercontent.com/InfernoLua1337/snippets/refs/heads
     file.Write("gashish.png", img)
     mat = Material("../data/gashish.png")
 
-    sound.PlayURL("https://files.catbox.moe/6azhzz.mp3", "noplay", function(sound)
+    sound.PlayURL("https://github.com/InfernoLua1337/snippets/raw/refs/heads/main/bobby.mp3", "noplay", function(sound)
 		sound:SetVolume(2)
         snd = sound
         switchStep(fadeIn)
